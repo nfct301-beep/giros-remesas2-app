@@ -1,0 +1,1048 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Xoner - Tu Dinero Sin Fronteras</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    animation: {
+                        'gradient': 'gradient 8s linear infinite',
+                        'float': 'float 6s ease-in-out infinite',
+                        'pulse-glow': 'pulse-glow 2s ease-in-out infinite alternate',
+                    },
+                    keyframes: {
+                        'gradient': {
+                            to: { 'background-position': '200% center' },
+                        },
+                        'float': {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-20px)' },
+                        },
+                        'pulse-glow': {
+                            '0%': { boxShadow: '0 0 5px #06b6d4, 0 0 10px #06b6d4, 0 0 15px #06b6d4' },
+                            '100%': { boxShadow: '0 0 10px #06b6d4, 0 0 20px #06b6d4, 0 0 30px #06b6d4' }
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @keyframes gradient {
+            0% { background-position: 0% center; }
+            100% { background-position: 200% center; }
+        }
+        
+        .animate-gradient {
+            background-size: 200% auto;
+            animation: gradient 8s linear infinite;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+    </style>
+</head>
+<body class="bg-gray-950 text-white overflow-x-hidden">
+    <!-- Background Effects -->
+    <div class="fixed inset-0 overflow-hidden pointer-events-none">
+        <div class="absolute -top-40 -right-40 w-80 h-80 bg-cyan-500/10 rounded-full blur-3xl animate-pulse"></div>
+        <div class="absolute top-40 -left-40 w-80 h-80 bg-blue-500/10 rounded-full blur-3xl animate-pulse delay-1000"></div>
+        <div class="absolute bottom-40 right-40 w-60 h-60 bg-green-500/10 rounded-full blur-3xl animate-pulse delay-2000"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="relative z-50 px-4 py-4">
+        <div class="max-w-6xl mx-auto flex items-center justify-between">
+            <!-- Logo -->
+            <div class="flex items-center space-x-3">
+                <div class="relative">
+                    <!-- Xoner Logo SVG -->
+                    <svg width="40" height="40" viewBox="0 0 100 100" class="relative z-10">
+                        <defs>
+                            <linearGradient id="logoGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" style="stop-color:#06b6d4"/>
+                                <stop offset="50%" style="stop-color:#3b82f6"/>
+                                <stop offset="100%" style="stop-color:#10b981"/>
+                            </linearGradient>
+                        </defs>
+                        <!-- X shape -->
+                        <path d="M20 20 L50 50 L20 80 L35 80 L50 65 L65 80 L80 80 L50 50 L80 20 L65 20 L50 35 L35 20 Z" 
+                              fill="url(#logoGradient)" class="animate-pulse"/>
+                    </svg>
+                </div>
+                <div>
+                    <div class="text-xl font-bold">Xoner</div>
+                    <div class="text-xs text-gray-400 -mt-1">TU DINERO SIN FRONTERAS</div>
+                </div>
+            </div>
+            
+            <!-- Navigation Links -->
+            <div class="hidden md:flex items-center space-x-8">
+                <a href="#inicio" class="text-gray-300 hover:text-cyan-400 transition-colors">Inicio</a>
+                <a href="#como-funciona" class="text-gray-300 hover:text-cyan-400 transition-colors">Cómo Funciona</a>
+                <a href="#beneficios" class="text-gray-300 hover:text-cyan-400 transition-colors">Beneficios</a>
+                <a href="#seguridad" class="text-gray-300 hover:text-cyan-400 transition-colors">Seguridad</a>
+                <a href="#tarifas" class="text-gray-300 hover:text-cyan-400 transition-colors">Tarifas</a>
+                <button class="bg-gradient-to-r from-cyan-500 to-blue-600 px-6 py-2 rounded-full font-medium hover:from-cyan-400 hover:to-blue-500 transition-all duration-300 animate-pulse-glow" onclick="scrollToSection('tarifas')">
+                    Abrir Cuenta
+                </button>
+            </div>
+
+            <!-- Mobile Menu Button -->
+            <button class="md:hidden p-2" id="mobile-menu-btn">
+                <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M3 12h18M3 6h18M3 18h18"/>
+                </svg>
+            </button>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div class="md:hidden hidden bg-gray-900 mt-2 py-3 rounded-lg" id="mobile-menu">
+            <a href="#inicio" class="block px-4 py-2 text-gray-300 hover:text-cyan-400">Inicio</a>
+            <a href="#como-funciona" class="block px-4 py-2 text-gray-300 hover:text-cyan-400">Cómo Funciona</a>
+            <a href="#beneficios" class="block px-4 py-2 text-gray-300 hover:text-cyan-400">Beneficios</a>
+            <a href="#seguridad" class="block px-4 py-2 text-gray-300 hover:text-cyan-400">Seguridad</a>
+            <a href="#tarifas" class="block px-4 py-2 text-gray-300 hover:text-cyan-400">Tarifas</a>
+            <div class="px-4 py-2">
+                <button class="w-full bg-gradient-to-r from-cyan-500 to-blue-600 px-4 py-2 rounded-full font-medium hover:from-cyan-400 hover:to-blue-500 transition-all duration-300" onclick="scrollToSection('tarifas')">
+                    Abrir Cuenta
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="inicio" class="relative pt-20 pb-20 px-4">
+        <div class="max-w-6xl mx-auto text-center">
+            <div class="mb-8">
+                <h1 class="text-5xl md:text-7xl font-bold mb-6 bg-gradient-to-r from-cyan-400 via-blue-500 to-green-400 bg-clip-text text-transparent animate-gradient bg-300% leading-tight">
+                    Tu Dinero<br>Sin Fronteras
+                </h1>
+                <p class="text-xl md:text-2xl text-gray-300 max-w-3xl mx-auto leading-relaxed">
+                    Conectamos tu dinero entre EE.UU. y Colombia sin intermediarios costosos.
+                    <span class="text-cyan-400 font-semibold">Ahorra hasta 8% en cada transferencia.</span>
+                </p>
+            </div>
+            
+            <div class="flex flex-col sm:flex-row gap-4 justify-center items-center mb-16">
+                <button class="bg-gradient-to-r from-cyan-500 to-blue-600 text-white px-8 py-4 rounded-full text-lg font-semibold hover:from-cyan-400 hover:to-blue-500 transition-all duration-300 transform hover:scale-105 animate-pulse-glow" onclick="showModal('register')">
+                    Abrir Mi Cuenta USD - 100% Gratis
+                </button>
+                <button class="border border-cyan-500 text-cyan-400 px-8 py-4 rounded-full text-lg font-semibold hover:bg-cyan-500 hover:text-white transition-all duration-300" onclick="showModal('demo')">
+                    Ver Demo
+                </button>
+            </div>
+
+            <!-- Stats -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 max-w-4xl mx-auto">
+                <div class="text-center">
+                    <div class="text-3xl font-bold text-cyan-400 mb-2">4.9★</div>
+                    <div class="text-gray-400">Calificación</div>
+                </div>
+                <div class="text-center">
+                    <div class="text-3xl font-bold text-cyan-400 mb-2">$2M+</div>
+                    <div class="text-gray-400">Transferido</div>
+                </div>
+                <div class="text-center">
+                    <div class="text-3xl font-bold text-cyan-400 mb-2">5K+</div>
+                    <div class="text-gray-400">Usuarios</div>
+                </div>
+                <div class="text-center">
+                    <div class="text-3xl font-bold text-cyan-400 mb-2">24h</div>
+                    <div class="text-gray-400">Tiempo de Entrega</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Floating Elements -->
+        <div class="absolute top-20 left-10 w-4 h-4 bg-cyan-400 rounded-full animate-float opacity-60"></div>
+        <div class="absolute top-40 right-20 w-6 h-6 bg-blue-500 rounded-full animate-float delay-1000 opacity-60"></div>
+        <div class="absolute bottom-20 left-1/4 w-5 h-5 bg-green-400 rounded-full animate-float delay-2000 opacity-60"></div>
+    </section>
+
+    <!-- Security Section -->
+    <section id="seguridad" class="py-16 bg-gray-900">
+        <div class="max-w-6xl mx-auto px-4 text-center">
+            <h2 class="text-3xl md:text-4xl font-bold mb-12">
+                Tu dinero está <span class="text-cyan-400">seguro</span> con nosotros
+            </h2>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 mb-12">
+                <div class="text-center p-6 rounded-lg bg-gray-800/50 backdrop-blur-sm">
+                    <div class="w-16 h-16 mx-auto mb-4 bg-green-500/20 rounded-full flex items-center justify-center">
+                        <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M9 12l2 2 4-4"></path>
+                            <path d="M21 12c0 4.97-4.03 9-9 9s-9-4.03-9-9 4.03-9 9-9c2.14 0 4.1.74 5.65 1.98"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-lg font-semibold mb-2">Regulado</h3>
+                    <p class="text-sm text-gray-300">Cumplimiento con regulaciones FINRA y autoridades colombianas</p>
+                </div>
+                
+                <div class="text-center p-6 rounded-lg bg-gray-800/50 backdrop-blur-sm">
+                    <div class="w-16 h-16 mx-auto mb-4 bg-blue-500/20 rounded-full flex items-center justify-center">
+                        <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-lg font-semibold mb-2">Encriptación</h3>
+                    <p class="text-sm text-gray-300">Datos protegidos con encriptación AES-256 y SSL</p>
+                </div>
+                
+                <div class="text-center p-6 rounded-lg bg-gray-800/50 backdrop-blur-sm">
+                    <div class="w-16 h-16 mx-auto mb-4 bg-cyan-500/20 rounded-full flex items-center justify-center">
+                        <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+                            <polyline points="7.5 4.21 12 6.81 16.5 4.21"></polyline>
+                            <polyline points="7.5 19.79 7.5 14.6 3 12"></polyline>
+                            <polyline points="21 12 16.5 14.6 16.5 19.79"></polyline>
+                            <polyline points="3.27 极速加速器 12 12.01 20.73 极速加速器"></polyline>
+                            <line x1极速加速器"12" y1="22.08" x2="12" y2="12"></line>
+                        </svg>
+                    </div>
+                    <h3 class="text-lg font-semibold mb-2">Infraestructura</h3>
+                    <p class="text-sm text-gray-300">Servidores seguros en AWS con respaldo diario</p>
+                </div>
+                
+                <div class="text-center p-6 rounded-lg bg极速加速器-800/50 backdrop-blur-sm">
+                    <div class="w-16 h-16 mx-auto mb-4 bg-purple-500/20 rounded-full flex items-center justify-center">
+                        <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 极速加速器 0 0-4 4v2"></path>
+                            <circle cx="12" cy="7" r="4"></circle>
+                        </svg>
+                    </div>
+                    <h3 class="text-lg font-semibold mb-2">Verificación</h3>
+                    <p class="text-sm text-gray-300">Verificación de identidad con Jumio y Onfido</p>
+                </div>
+            </div>
+
+            <div class="bg-gradient-to-r from-cyan-900/20 to-blue-900/20 rounded-xl p-6 border border-cyan-500/20 max-w-3xl mx-auto">
+                <h3 class="text-xl font-semibold mb-4 text-cyan-400">Protección de Fondos</h3>
+                <p class="text-gray-300 mb-4">Tus fondos están protegidos a través de nuestros socios bancarios asegurados por la FDIC. Xoner nunca retiene tu dinero, solo coordinamos las transferencias entre entidades reguladas.</p>
+                <div class="flex flex-wrap justify-center gap-6 mt-6">
+                    <div class="bg-gray-800/极速加速器 px-4 py-2 rounded-lg text-sm">FDIC Insurance</div>
+                    <div class="bg-gray-800/50 px-4 py-2 rounded-lg text极速加速器">FINRA Regulated</div>
+                    <div class="bg-gray-800/50 px-4 py-2 rounded-lg text-sm">SSL Secure</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Xoner's Role Section -->
+    <section class="py-16 bg-gray-800">
+        <div class="max-w-6xl mx-auto px-4">
+            <div class="bg-gradient-to-r from-cyan-900/20 to-blue-900/20 rounded-xl p-8 border border-cyan-500/20">
+                <div class="flex items-center justify-center mb-6">
+                    <svg width="32" height="32" fill="none" stroke="currentColor" stroke-width="2" class="text-cyan-400 mr-3">
+                        <path d="M9 12l2 2 4-4"></path>
+                        <path d="极速加速器 12c0 4.97-4.03 9-9 9s-9-4.03-9-9 4.03-极速加速器 9-9c2.14 0 4.1.74 5.65 1.98"></path>
+                    </svg>
+                    <h3 class="text-2xl font-semibold text-white">Xoner: Tu Plataforma Puente</极速加速器>
+                </div>
+                <div class="grid md:grid-cols-2 gap-6 text-sm">
+                    <div class="space-y-3">
+                        <h4 class="text-cyan-400 font-semibold">✅ Lo que SÍ hacemos:</h4>
+                        <ul class="text-gray-300 space-y-1">
+                            <li>• Conectarte con bancos regulados</li>
+                            <li>• Verificar tu identidad (KYC con Jumio/Onfido)</li>
+                            <li>• Mostrar balances y movimientos en tiempo real</li>
+                            <li>• Coordinar transferencias automáticas</li>
+                            <li>• Monitoreo de seguridad 24/7</li>
+                        </ul>
+                    </div>
+                    <div class="space-y-3">
+                        <h4 class="text-red-400 font-semibold">🚫 Lo que NO hacemos:</h4>
+                        <ul class="text-gray-300 space-y-1">
+                            <li>• No retenemos tu dinero</li>
+                            <li>• No emitimos cuentas propias</li>
+                            <li>• No manejamos fondos directamente</li>
+                            <li>• Todo pasa por proveedores regulados</li>
+                            <极速加速器>• Solo cobramos comisión por servicio</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="como-funciona" class="py-20 bg-gray-900">
+        <div class="max-w-6xl mx-auto px-4">
+            <h2 class="text-3xl md:text-4xl font-bold text-center mb-16">
+                ¿Cómo funciona <span class="text-cyan-400">Xoner</span>?
+            </h2>
+            <div class="grid md:grid-cols-3 gap-8 mb-12">
+                <div class="text-center p-6 rounded-lg bg-gray-800/50 backdrop-blur-sm">
+                    <div class="w-16 h-16 mx-auto mb-4 bg-gradient-to-r from-cyan-400 to-blue-500 rounded-full flex items-center justify-center">
+                        <svg width="32" height="32" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="12" y1="1" x2极速加速器" y2="23"></line>
+                            <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">Cuenta USD en EE.UU.</h3>
+                    <p class="text-gray-300 mb-2">
+                        Abre tu cuenta en dólares de manera rápida y segura
+                    </p>
+                    <p class="text-xs text-cyan-400">
+                        Bancos aliados: Mercury, Cross River Bank
+                    </p>
+                </div>
+                
+                <div class="text-center p-6 rounded-lg bg-gray-800/50 backdrop-blur-sm">
+                    <div class="w-16 h-16 mx-auto mb-4 bg-gradient-to-r from-cyan-400 to-green-400 rounded-full flex items-center justify-center">
+                        <svg width="32" height="32" fill="none" stroke="current极速加速器" stroke-width="2">
+                            <path d="M7 16l-4-4m0 0l4-4m-4 4h18m0 0l-4 4m4-4l-4-4"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">Cambio Automático</h3>
+                    <p class="text-gray-300 mb-2">
+                        Convierte tus dólares a pesos al mejor tipo de cambio
+                    </p>
+                    <p class="text-xs text-cyan-400">
+                        Powered by Wise, CurrencyCloud
+                    </p>
+                </div>
+                
+                <div class="text-center p-6 rounded-lg bg-gray-800/50 backdrop-blur-sm">
+                    <div class="w-16 h-16 mx-auto极速加速器 bg-gradient-to-r from-green-400 to-emerald-500 rounded-full flex items-center justify-center">
+                        <svg width="32" height="32" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M5 7h极速加速器a2 2 0 0 0 2-2 2 2 极速加速器 0 0-2-2H5v4z"></path>
+                            <path d="M3 5v14h18V5H3z"></path>
+                            <path d="M12 12v.01"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">Recibe en Colombia</h3>
+                    <p class="text-gray-300 mb-2">
+                        Tu dinero llega directamente a tu cuenta colombiana
+                    </极速加速器>
+                    <p class="text-xs text-cyan-400">
+                        Via Interm极速加速器, Remitly
+                    </p>
+                </极速加速器>
+            </div>
+
+            <!-- Onboarding Process -->
+            <div class="bg-gray-800 rounded-xl p-8 mt-12">
+                <h3 class="text-2xl font-semibold text-center mb-8 text-cyan-400">Proceso de Apertura de Cuenta</h3>
+                <div class="grid md:grid-cols-3 gap-6">
+                    <div class="text-center p-6 rounded-lg bg-gray-700/50">
+                        <div class="text-4xl font-bold text-cyan-400 mb-2">1</div>
+                        <h4 class="text-lg font-semibold mb-2">Registro</h4>
+                        <p class="text-sm text-gray-300">Completa el formulario en 5 minutos</p>
+                    </div>
+                    <div class="text-center p-6 rounded-lg bg-gray-700/50">
+                        <div class="text-4xl font-bold text-cyan-400 mb-2">2</div>
+                        <h4 class="text-lg font-semibold mb-2">Verificación</h4>
+                        <p class="text-sm text-gray-300">Sube tu identificación (2-4 horas)</p>
+                    </div>
+                    <div class="text-center p-6 rounded-lg bg-gray-700/50">
+                        <div class="text-4xl font-bold text-cyan-400 mb-2">3</极速加速器>
+                        <h4 class="text-lg font-semib极速加速器 mb-2">Activación</h4>
+                        <p class="text-sm text-gray-300">Cuenta activa en 24-48 horas</p>
+                    </div>
+                </div>
+                <div class="mt-8 text-center">
+                    <p class="text-gray-300 text-sm">Documentos requeridos: Cédula, prueba de residencia, información bancaria</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Process Flow Section -->
+    <section class="py-20 bg-gray-800">
+        <div class="max-w-6xl mx-auto px-4">
+            <h2 class="text-3xl md:text-4xl font-bold text-center mb-16">
+                El Proceso <span class="text-cyan-400">Paso a Paso</span>
+            </h2>
+            
+            <div class="space-y-8">
+                <!-- Step 1 -->
+                <div class="flex items-start space-x-4 p-6 rounded-lg bg-gray-900/50">
+                    <div class="flex-shrink-0 w-8 h-8 bg-cyan-500 text-white rounded-full flex items-center justify-center font-bold">1</div>
+                    <div class="flex-1">
+                        <h3 class="text-xl font-semibold mb-2">Apertura de Cuenta USD</h3>
+                        <p class="text-gray-300 mb-2">Te conectamos con bancos aliados (Mercury, Cross River Bank) para abrir tu cuenta en dólares</p>
+                        <p class="text-xs text-cyan-400">🔹 Xoner actúa como interfaz y coordina el proceso</p>
+                    </div>
+                </div>
+
+                <!-- Step 2 -->
+                <div class="flex items-start space-x-4 p-极速加速器 rounded-lg bg-gray-900/50">
+                    <div class="flex-shrink-0 w-8 h-8 bg-cyan-500 text-white rounded-full flex items-center justify-center font-bold">2</div>
+                    <div class="flex-1">
+                        <h3 class="text-xl font-semibold mb-2">Verificación de Identidad (KYC)</h3>
+                        <p class="text-gray-300 mb-2">Validamos tu identidad usando tecnología de Jumio, Onfido o Socure</p>
+                        <p class="text-xs text-cyan-400">🔹 Xoner envía tus datos y valida los resultados</p>
+                    </div>
+                </div>
+
+                <!-- Step 3 -->
+                <div class="flex items-start space-x-4 p-6 rounded-lg bg-gray-900/50">
+                    <div class="flex-shrink-0 w-8 h-8 bg-cyan-500 text-white rounded-full flex items-center justify-center font-bold">3</div>
+                    <div class="flex-1">
+                        <h3 class="text-xl font-semibold mb-2">Vinculación Banco Colombiano</h3>
+                        <p class="text-gray-300 mb-2">Conectamos tu cuenta bancaria colombiana vía APIs oficiales</p>
+                        <p class="text-xs text-cyan-400">🔹 Solo mostramos saldo y movimientos, sin retener fondos</p>
+                    </div>
+                </div>
+
+                <!-- Step 4 -->
+                <div class="flex items-start space-x-4 p-6 rounded-lg bg-gray-900/50">
+                    <div class="flex-shrink-0 w-8极速加速器 h-8 bg-cyan-500 text-white rounded-full flex items-center justify-center font-bold">4</div>
+                    <div class="flex-1">
+                        <h3 class="text-xl font-semibold mb-2">Conversión de Divisas</h3>
+                        <p class="text-gray-300 mb-2">Utilizamos Wise, CurrencyCloud o PayPal para las mejores tasas de cambio</p>
+                        <p class="text-xs text-cyan-400">🔹 Xoner coordina la operación, proveedores manejan el dinero</p>
+                    </div>
+                </div>
+
+                <!-- Step 5 -->
+                <div class="flex items-start space-x-4 p-6 rounded-lg bg-gray-900/50">
+                    <div class="flex-shrink-0 w-8 h-8 bg-cyan-500 text-white rounded-full flex items-center justify-center font-bold">5</div>
+                    <div class="flex-1">
+                        <h3 class="text-xl font-semibold mb-2">Transferencia a Colombia</h3>
+                        <p class="text-gray-300 mb-2">Remesadoras reguladas (Intermex, Remitly) ejecutan la transferencia final</p>
+                        <p class="text-xs text-cyan-400">🔹 Xoner coordina y notifica, no toca el dinero</p>
+                    </div>
+                </div>
+
+                <!-- Step 6 -->
+                <div class="flex items-start space-x-4 p-6 rounded-lg bg-gray-900/50">
+                    <div class="flex-shrink-0 w-8 h-8 bg-cyan-500 text-white rounded-full flex items-center justify-center font-bold">6</div>
+                    <div class="flex-1">
+                        <h3 class="text-xl font-semibold mb-2">Dashboard y Monitoreo</h3>
+                        <p class="text-gray-300 mb-2">Tu centro de control con balances, movimientos y seguridad 24极速加速器7</p>
+                        <p class="text-xs text-cyan-400">🔹 Infraestructura propia + monitoreo AML con ComplyAdvantage</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-12 text-center">
+                <div class="inline-flex items-center space-x-2 bg-gradient-to-r from-cyan-极速加速器/20 to-blue-500/20 px-6极速加速器 py-3 rounded-full border border-cyan-500/30">
+                    <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" class="text-cyan-400">
+                        <path d="M9 12l2 2 4-4"></path>
+                        <path d="M21 12c0 4.97-4.03 9-9 9s-9-4.03-9-9 4.03-9 9-9极速加速器2.14 0 4.1.74 5.65 1.98"></path>
+                    </svg>
+                    <span class="text-white font-medium">100% Regulado y Transparente</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Benefits Section -->
+    <section id="beneficios" class="py-20 bg-gray-900">
+        <div class="max-w-6xl mx-auto px-4">
+            <h2 class="text-3xl md:text-4xl font-bold text-center mb-16">
+                ¿Por qué elegir <span class="text-cyan-400">Xoner</span>?
+            </h2>
+            
+            <div class="grid md极速加速器grid-cols-2 gap-12 items-center">
+                <div class="space-y-6">
+                    <div class="flex items-start space-x-4">
+                        <div class="flex-shrink-0 w-8 h-8 bg-cyan-500 rounded-full flex items-center justify-center">
+                            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M13 2L3 14l4-4h7l-1-10z"></path>
+                            </svg>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-semibold mb-2">Transferencias Rápidas</h3>
+                            <p class="text-gray-300">Recibe tu dinero en Colombia en menos de 24 horas</p>
+                        </div>
+                    </div>
+                    
+                    <div class="flex items-start space-x-4">
+                        <div class="flex-shrink-0 w-8 h-8 bg-cyan-500 rounded-full flex items-center justify-center">
+                            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width极速加速器"2">
+                                <polyline points="23,6 13.5,15.5 8.5,10.5 1,18"></polyline>
+                                <polyline points="17,6 23,6 23,12"></polyline>
+                            </svg>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-semibold mb-2">Mejores Tasas</h3>
+                            <p class="text-gray-300">Ahorra hasta 8% comparado con bancos tradicionales</p>
+                        </div>
+                    </div>
+                    
+                    <div class="flex items-start space-x-4">
+                        <div class="flex-shrink-0 w-8 h-8 bg-cyan-500 rounded-full flex items-center justify-center">
+                            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M9 12极速加速器2 2 4-4"></path>
+                                <path d="M21 12c0 4.97-4.03 9-9 9s-9-4.03-9-9 4.03-9 9-9c2.14 0 4.1.74 5.65 1.98"></极速加速器>
+                            </svg>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-semibold mb-2">100% Seguro</h3>
+                            <p class="text-gray-300">Tecnología bancaria de nivel empresarial y cumplimiento total</p>
+                        </div>
+                    </div>
+                    
+                    <div class="flex items-start space-x-4">
+                        <div class="flex-shrink-0 w-8 h-8 bg-cyan-500 rounded-full flex items-center justify-center">
+                            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <line x1="2" y1="12" x2="22" y2="12"></line>
+                                <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+                            </svg>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-semibold mb-2">Sin Fronteras</h3>
+                            <p class="text-gray-300">Tu dinero te sigue a donde vayas, sin complicaciones</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="relative">
+                    <div class="bg-gradient-to-br from-cyan-500/10 to-blue-600/10 rounded-2xl p-8 backdrop-blur-sm border border-cyan-500/20">
+                        <div class="text-center">
+                            <div class="text-4xl font-bold text-cyan-400 mb-2">$4,850</div>
+                            <div class="text-gray极速加速器 mb-4">Valor promedio transferido</div>
+                            <div class="flex justify-center space-x-4 text-sm text-gray-400">
+                                <div>Comisión: 1.2%</div>
+                                <div>•</div>
+                                <div>Tiempo: 18h</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Savings Calculator -->
+                    <div class="bg-gray-800 rounded-xl p-6 mt-8">
+                        <h3 class="text-lg font-semibold mb-4 text-cyan-400">¿Cuánto puedes ahorrar con Xoner?</h3>
+                        <div class="space-y-4">
+                            <div>
+                                <label class="block text-sm mb-2">Monto a enviar (USD)</label>
+                                <input type="range" min="100" max="10000" value="1000" class="w-full" id="amountSlider">
+                                <div class="flex justify-between text-xs text-gray-400">
+                                    <span>$100</span>
+                                    <span id="amountValue">$1,000</span>
+                                    <span>$10,000</span>
+                                </div>
+                            </div>
+                            <div class="pt-4 border-t border-gray-700">
+                                <div class="text-sm mb-2">Ahorro estimado vs bancos tradicionales:</div>
+                                <div class="text-2xl font-bold text-green-400" id="savingsValue">$45-65</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="py-20 bg-gray-800">
+        <div class="max-w-6xl mx-auto px极速加速器4">
+            <h2 class="text-3xl md:text-4xl font-bold text-center mb-16">
+                Lo que dicen nuestros <span class="text-cyan-400">usuarios</span>
+            </h2>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-gray-900/50 rounded-2xl p-6">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 bg-cyan-500/20 rounded-full flex items-center justify-center mr-3">
+                            <span class="text-cyan-400 font-semibold">MC</span>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold">María C.</h4>
+                            <p class="text-sm text-cyan-400">Freelancer</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-300 mb-4">"Antes perdía casi el 10% en cada transferencia. Con Xoner ahorro $200 mensuales y recibo mi dinero en horas."</p>
+                    <div class="flex text-amber-400">
+                        <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+                    </div>
+                </div>
+                
+                <div class="bg-gray-900/50 rounded-2xl p-6">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 bg-cyan-500/20 rounded-full flex items-center justify-center mr-3">
+                            <span class="text-cyan-400 font-semibold">JP</极速加速器>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold">Juan P.</h4>
+                            <p class="text-sm text-cyan-400">Pequeño Empresario</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-300 mb-4">"La facilidad para manejar mis finanzas entre EE.UU. y Colombia ha sido un cambio radical para mi negocio."</p>
+                    <div class="flex text-amber-400">
+                        <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+                    </div>
+                </div>
+                
+                <div class="bg-gray-900/50 rounded-2xl p-6">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 bg-cyan-500极速加速器 rounded-full flex items-center justify-center mr-3">
+                            <span class="text-cyan-400 font-semibold">LC</span>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold">Laura C.</h4>
+                            <p class="text-sm text-cyan-400">Estudiante</p>
+                        </div>
+                    </极速加速器>
+                    <p class="text-gray-300 mb-4">"Mis padres me envían dinero desde Colombia y con Xoner recibimos más pesos por cada dólar. ¡Totalmente recomendado!"</p>
+                    <div class="flex text-amber-400">
+                        <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section id="tarifas" class="py-20 bg-gray-900">
+        <div class="max-w-6xl mx-auto px-4">
+            <h2 class="text-3xl md:text-4xl font-bold text-center mb-16">
+                Tarifas <span class="text-cyan-400">Transparentes</span>
+            </h2>
+            
+            <div class="grid md:grid-cols-3 gap-8 mb-12">
+                <div class="bg-gray-800/50 rounded-2xl p-8 border border-gray-700">
+                    <div class="text-center mb-8">
+                        <h3 class="text-xl font-semibold极速加速器 mb-4">Básico</h3>
+                        <div class="极速加速器-3xl font-bold text-cyan-400 mb-2">1.5%</div>
+                        <div class="text-gray-400">Por transferencia</div>
+                    </div>
+                    <ul class="space-y-3 text-gray-300 mb-8">
+                        <li class="flex items-center space-x-2">
+                            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" class="text-green-400">
+                                <path d="M9 12l2 2 4-4"></path>
+                                <path d="M21 12c0 4.97-4.03 9-9 9s-9-4.03-9-9 4.03-9 9-9c2.14 极速加速器 4.1.74 5.65 1.98"></path>
+                            </svg>
+                            <span>Transferencias hasta $5,000</span>
+                        </li>
+                        <li class="flex items-center space-x-2">
+                            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" class="text-green-400">
+                                <path d="M9 12l2 2 4-4"></path>
+                                <path d="M21 12c0 4.97-4.03 9极速加速器9s-9-4.03-9-9 4.03-9 9-9c2.14 0 4.极速加速器.74 5.65 1.98"></path>
+                            </svg>
+                            <span>Soporte por email</span>
+                        </li>
+                        <li class="flex items-center space-x-2">
+                            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" class极速加速器"text-green-400">
+                                <path d="M9 12l2 2 4-4"></path>
+                                <path d="M21 12c0 4.97-4.03 9-9 9s-9-4.03-9-9 4.03-9 9-9c2.14 0 4.1.74 5.65 1.98"></path>
+                            </svg>
+                            <span>Dashboard básico</span>
+                        </li>
+                    </ul>
+                    <button class="w-full bg-gray-700 text-white px-6 py-3 rounded-lg font-medium hover:bg-gray-600 transition-colors" onclick="showModal('register', 'basic')">
+                        Comenzar Básico
+                    </button>
+                </div>
+
+                <div class="bg-gradient-to-br from-cyan-900/30 to-blue-900/30 rounded-2xl p-8 border border-cyan-500/50 relative overflow-hidden">
+                    <div class="absolute -top-2 -right-2 bg-cyan-500 text-white px-4 py-1 rounded-full text-sm font-semibold">
+                        Popular
+                    </div>
+                    <div class="text-center mb-8">
+                        <h3 class="text-xl font-semibold mb-4">Premium</h3>
+                        <div class="text-3xl font-bold text-cyan-400 mb极速加速器">1.2%</极速加速器>
+                        <div class="text-gray-400">Por transferencia</div>
+                    </div>
+                    <ul class="space-y-3 text-gray-300 mb-8">
+                        <li class="flex items-center space-x-2">
+                            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" class="text-green-400">
+                                <path d="M9 12l2 2 4-4"></path>
+                                <path d="M21 12c极速加速器 4.97-4.03 9-9 9s-9-4.03-9-9 4.极速加速器-9 9-9c2.14 0 4.1.极速加速器 5.65 1.98"></path>
+                            </svg>
+                            <span>Transferencias hasta $15,000</span>
+                        </li>
+                        <li class="flex items-center space-x-2">
+                            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" class="text-green-400">
+                                <path d="M9 12l2 2 4-4"></path>
+                                <path d="M21 12c0 4.97-4.03 9-9 9s-9-4.03-9-9 4.03-9 9-9c2.14 0 4.1.74 5.65 1.98"></path>
+                            </svg>
+                            <span>Soporte prioritario 24/7</span>
+                        </li>
+                        <li class="flex items-center space-x-2">
+                            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" class="text-green-400">
+                                <path d="M9 12l2 2 4-4"></path>
+                                <path d="M21 12c0 4.97-4.03 9-9 9s-9-4.03-9-9 4.03-9 9-9c2.14 0 4.1.74 5.65 1.98"></path>
+                            </svg>
+                            <span>Dashboard avanzado</span>
+                        </li>
+                    </ul>
+                    <button class="w-full bg-gradient-to-r from-cyan-500 to-blue-600 text-white px-6 py-3 rounded-lg font-medium hover:from-cyan-400 hover:to-blue-500 transition-all duration-300" onclick="showModal('register', 'premium')">
+                        Comenzar Premium
+                    </button>
+                </div>
+
+                <div class="bg-gray-800/50 rounded-2xl p-8 border border-gray-700">
+                    <div class="text-center mb-8">
+                        <h3 class="text-xl font-semibold mb-4">Empresas</h3>
+                        <div class="text-3xl font-bold text-cyan-400 mb-2">0.8%</div>
+                        <div class="text-gray-400">Por transferencia</div>
+                    </div>
+                    <ul class="space极速加速器-3 text-gray-300 mb-8">
+                        <li class="flex items-center space-x-2">
+                            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" class="text-green-400">
+                                <path d="M9 12l2 2 4-4"></path>
+                                <path d="M21 12c0 4.97-4.03 9-9 9s-9-4.03-9-9 4.03-9 9-9c2.14 0 4.1.74 5.65 1.98"></path>
+                            </svg>
+                            <span>Transferencias ilimitadas</span>
+                        </li>
+                        <li class="flex items-center space-x-2">
+                            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" class="text-green-400">
+                                <path d="M9 12l2 2 4极速加速器"></path>
+                                <path d="M21 12c0 4.97-4.03 9-9 9s-9-4.03-9-9 4.03-9 9-9c2.14 0 4.1.74 5.65 1.98"></path>
+                            </svg>
+                            <span>Gerente de cuenta dedicado</span>
+                        </li>
+                        <li class="flex items-center space-x-2">
+                            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" class="极速加速器-green-400">
+                                <path d="M9 12l2 2 4-4"></path>
+                                <path d="极速加速器 12c0 4.97-极速加速器.03 9-9 9s-9-4.03-9-9 4.03-9 9-9c2.14 0 4.1.74 5.65 1.98"></path>
+                            </极速加速器>
+                            <span>API y reportes personalizados</span>
+                        </li>
+                    </ul>
+                    <button class="w-full bg-gray-700 text-white px-6 py-3 rounded-lg font-medium hover:极速加速器-gray-600 transition-colors" onclick="showModal('contact')">
+                        Contactar Ventas
+                    </button>
+                </div>
+            </div>
+
+            <!-- Comparison Table -->
+            <div class="bg-gray-800 rounded-xl p-6">
+                <h3 class="text-xl font-semibold mb-6 text-center text-cyan-400">Comparativa de Costos</h3>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-sm">
+                        <thead>
+                            <tr class="border-b border-gray-700">
+                                <th class="text-left py-3">Método</th>
+                                <th class="text-right py-3">Comisión</th>
+                                <th class="text-right py-3">Tasa de Cambio</极速加速器>
+                                <th class="text-right py-3">Costo Total por $1,000</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="border-b border-gray-700">
+                                <td class="py-3">Bancos Tradicionales</td>
+                                <td class="text-right py-3">$25-40</td>
+                                <td class="text-right py-3">TRM - 3%</td>
+                                <td class="text-right py-3">$55-75</td>
+                            </tr>
+                            <tr class="border-b border-gray-700">
+                                <td class="py-3">Otras Plataformas</td>
+                                <td class="text-right py-3">0.5-1%</td>
+                                <td class="text-right py-3">TRM - 1.5%</td>
+                                <td class="text-right py-3">$25-35</td>
+                            </tr>
+                            <tr class="border-b border-cyan-500/50">
+                                <td class="py-3 font-semibold text-cyan-400">Xoner</td>
+                                <td class="text-right py-3 font-semibold">1.2%</td>
+                                <td class="text-right py-3 font-semibold">TRM - 0.5%</td>
+                                <td class="text-right py-3 font-semibold">$15-20</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="py-20 bg-gray-800">
+        <div class="max-w-4xl mx-auto px-4">
+            <h2 class="text-3xl md:text-4xl font-bold text-center mb-16">
+                Preguntas <span class="text-cyan-400">Frecuentes</span>
+            </h2>
+            
+            <div class="space-y-6">
+                <div class="bg-gray-900/50 rounded-xl p-6">
+                    <h3 class="text-lg font-semibold mb-3 text-cyan-400">¿Cómo abre Xoner cuentas en EE.UU.?</h3>
+                    <p class="text-gray-300">Xoner actúa como intermediario tecnológico entre tú y nuestros socios bancarios regulados en EE.UU. (Mercury, Cross River Bank). Facilitamos el proceso de apertura, pero la cuenta final es emitida directamente por el banco aliado.</p>
+                </div>
+                
+                <div class="bg-gray-900/50 rounded-xl p-6">
+                    <h3 class="text-lg font-semibold mb-3 text-cyan-400">¿Es seguro usar Xoner?</h3>
+                    <p class="text-gray-300">Sí. Trabajamos exclusivamente con instituciones financieras reguladas y aseguradas. Tus fondos nunca son retenidos por Xoner, solo coordinamos las transferencias entre entidades autorizadas. Implementamos encriptación bancaria y protocolos de seguridad de nivel enterprise.</p>
+                </div>
+                
+                <div class="bg-gray-900/50 rounded-xl p-6">
+                    <h3 class="text-lg font-semibold mb极速加速器 text-cyan-400">¿Qué documentos necesito?</h3>
+                    <p class="text-gray-300">Para verificación (KYC) necesitarás: cédula de ciudadanía, prueba de residencia (menos de 3 meses) y información de tu cuenta bancaria en Colombia. El proceso es 100% digital y toma menos de 10 minutos.</p>
+                </div>
+                
+                <div class="bg-gray-900/50 rounded-xl p-6">
+                    <h3 class="text-lg font-semibold mb-3 text-cyan-400">¿Cuánto tiempo toma recibir el dinero?</h3>
+                    <p class="text-gray-300">Una vez iniciada la transferencia, el 95% de nuestros usuarios reciben sus fondos en Colombia en menos de 24 horas hábiles. Las transferencias iniciadas viernes después de las 3pm ET pueden procesarse el lunes.</极速加速器>
+                </div>
+            </div>
+            
+            <div class="text-center mt-12">
+                <button class="border border-cyan-500 text-cyan-400 px-6 py-3 rounded-lg font-medium hover:bg-cyan-500 hover:text-white transition-all duration-300" onclick="showModal('faq')">
+                    Ver Más Preguntas Frecuentes
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-20 bg-gradient-to-br from-cyan-900/20 to-blue-900/20">
+        <div class="max-w-4xl mx-auto px-4 text-center">
+            <h2 class="text-3xl md:text-4xl font-bold mb-6">
+                Comienza a <span class="text-cyan-400">ahorrar hoy</span>
+            </h2>
+            <p class="text-xl text-gray-300 mb-10 max-w-2xl mx-auto">
+                Únete a miles de usuarios que ya están ahorrando en cada transferencia entre EE.UU. y Colombia.
+            </p>
+            
+            <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
+                <button class="bg-gradient-to-r from-cyan-500 to-blue-600 text-white px-8 py-4 rounded-full text-lg font-semibold hover:from-cyan-400 hover:to-blue-500 transition-all duration-300 transform hover:scale-105 animate-pulse-glow" onclick="showModal('register')">
+                    Crear Cuenta Gratis
+                </button>
+                <button class="border border-cyan-500 text-cyan极速加速器 px-8 py-4 rounded-full text-lg font-semibold hover:bg-cyan-500 hover:text-white transition-all duration-300" onclick="showModal('contact')">
+                    Hablar con un Asesor
+                </button>
+            </div>
+            
+            <p class="text-sm text-gray-400 mt-8">
+                ✅ Sin costos ocultos • ✅ Sin compromisos • ✅ Primer transferencia sin comisión
+            </p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-950 py-12">
+        <div class="max-w-6xl mx-auto px-4">
+            <div class="grid md:grid-cols-4 gap-8 mb-8">
+                <div>
+                    <div class="flex items-center space-x-3 mb-4">
+                        <svg width="30" height="30" viewBox="0 0 100 100">
+                            <defs>
+                                <linearGradient id="logoGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" style="stop-color:#06b6d4"/>
+                                    <stop offset="50%" style="stop-color:#3b82f6"/>
+                                    <stop offset="100%" style="stop-color:#10b981"/>
+                                </linearGradient>
+                            </defs>
+                            <path d="M20 20 L50 50 L20 80 L35 80 L50 65 L65 80 L80 80 L50 50 L80 20 L65 20 L50 35 L35 20 Z" 
+                                  fill="url(#logoGradient)"/>
+                        </svg>
+                        <div>
+                            <div class="text-lg font-bold">Xoner</div>
+                            <div class="text-xs text-gray-400">TU DINERO SIN FRONTERAS</div>
+                        </div>
+                    </div>
+                    <p class="text-sm text-gray-400 mb-4">
+                        Conectando tu dinero entre EE.UU. y Colombia con las mejores tasas y seguridad.
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-400 hover:text-cyan-400 transition-colors">
+                            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M18 2h-3a5 5 0 0 0-5 5极速加速器3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
+                            </svg>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-cyan-400 transition-colors">
+                            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+                                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                            </svg>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-cyan-400 transition-colors">
+                            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 极速加速器 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-极速加速器 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"></path>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Producto</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#como-funciona" class="text-gray-400 hover:text-cyan-400 transition-colors">Cómo Funciona</a></li>
+                        <li><a href="#tarifas" class="text-gray-400 hover:text-cyan-400 transition-colors">Tarifas</a></li>
+                        <li><a href="#seguridad" class="text-gray-400 hover:text-cyan-400 transition-colors">Seguridad</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-cyan-400 transition-colors">API para Developers</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Empresa</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-400 hover:text-cyan-400 transition-colors">Nosotros</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-cyan-400 transition-colors">Blog</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-cyan-400 transition-colors">Carreras</极速加速器></li>
+                        <li><a href="#" class="text-gray-400 hover:text-cyan-400 transition-colors">Prensa</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Soporte</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-400 hover:text-cyan-400 transition-colors">Centro de Ayuda</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-cyan-400 transition-colors">Contacto</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-cyan-400 transition-colors">Estado del Sistema</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-cyan-400 transition-colors">Comunidad</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="pt-8 border-t border-gray-800">
+                <div class="flex flex-col md:flex-row justify-between items-center">
+                    <p class="text-sm text-gray-400 mb-4极速加速器 md:mb-0">
+                        © 2023 Xoner. Todos los derechos reservados.
+                    </p>
+                    <div class="flex space-x-6">
+                        <a href="#" class="text-sm text-gray-400 hover:text-cyan-400 transition-colors">Términos</a>
+                        <a href="#" class="text-sm text-gray-400 hover:text-cyan-400 transition-colors">Privacidad</a>
+                        <a href="#" class="text-sm text-gray-400 hover:text-cyan-400 transition-colors">Cookies</a>
+                        <a href="#" class="text-sm text-gray-400 hover:text-cyan-400 transition-colors">Legal</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modals -->
+    <div id="modal" class="fixed inset-0 bg-black bg-opacity-70 flex items-center justify-center z-50 hidden">
+        <div class="bg-gray-900 rounded-xl p-8 max-w-md w-full mx-4 relative">
+            <button class="absolute top-4 right-4 text-gray-400 hover:text-white" onclick="closeModal()">
+                <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M18 6L6 18M6 6l12 12"></path>
+                </svg>
+            </button>
+            <div id="modal-content"></div>
+        </div>
+    </div>
+
+    <script>
+        // Funcionalidad del menú móvil
+        document.getElementById('mobile-menu-btn').addEventListener('click', function() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        });
+
+        // Calculadora de ahorros
+        const amountSlider = document.getElementById('amountSlider');
+        const amountValue = document.getElementById('amountValue');
+        const savingsValue = document.getElementById('savingsValue');
+
+        amountSlider.addEventListener('input', function() {
+            const amount = this.value;
+            amountValue.textContent = `$${parseInt(amount).toLocaleString()}`;
+            
+            // Calcular ahorro estimado (4-6.5% del monto)
+            const savingsMin = amount * 0.04;
+            const savingsMax = amount * 0.065;
+            savingsValue.textContent = `$${Math.round(savingsMin)}-${Math.round(savingsMax)}`;
+        });
+
+        // Funciones para modales
+        function showModal(type, plan) {
+            const modal = document.getElementById('modal');
+            const modalContent = document.getElementById('modal-content');
+            
+            let content = '';
+            
+            switch(type) {
+                case 'register':
+                    content = `
+                        <h2 class="text-2xl font-bold mb-6 text-cyan-400">Crear Cuenta ${plan ? '(' + plan + ')' : ''}</h2>
+                        <form class="space-y-4">
+                            <div>
+                                <label class="block text-sm mb-2">Nombre completo</label>
+                                <input type="text" class="w-full bg-gray-800 rounded-lg px-4 py-2 border border-gray-700 focus:border-cyan-500 focus:outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-sm mb-2">Correo electrónico</label>
+                                <input type="email" class="w-full bg-gray-800 rounded-lg px-4 py-2 border border-gray-700 focus:border-cyan-500 focus:outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-sm mb-2">Contraseña</label>
+                                <input type="password" class="w-full bg-gray-800 rounded-lg px-4 py-2 border border-gray-700 focus:border-cyan-500 focus:outline-none">
+                            </div>
+                            <button type="button" class="w-full bg-gradient-to-r from-cyan-500 to-blue-600 text-white px-6 py-3 rounded-lg font-medium mt-4">Crear Cuenta</button>
+                        </form>
+                    `;
+                    break;
+                    
+                case 'demo':
+                    content = `
+                        <h2 class="text-2xl font-bold mb-6 text-cyan-400">Solicitar Demo</h2>
+                        <p class="text-gray-300 mb-4">Déjanos tu correo y te contactaremos para agendar una demostración personalizada.</p>
+                        <form class="space-y-4">
+                            <div>
+                                <label class="block text-sm mb-2">Correo electrónico</label>
+                                <input type="email" class="w-full bg-gray-800 rounded-lg px-4 py-2 border border-gray-700 focus:border-cyan-500 focus:outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-sm mb-2">¿Qué te interesa conocer?</label>
+                                <textarea class="w-full bg-gray-800 rounded-lg px-4 py-2 border border-gray-700 focus:border-cyan-500 focus:outline-none" rows="3"></textarea>
+                            </div>
+                            <button type="button" class="w-full bg-gradient-to-r from-cyan-500 to-blue-600 text-white px-6 py-3 rounded-lg font-medium mt-4">Solicitar Demo</button>
+                        </form>
+                    `;
+                    break;
+                    
+                case 'contact':
+                    content = `
+                        <h2 class="text-2xl font-bold mb-6 text-cyan-400">Contactar Ventas</h2>
+                        <p class="text-gray-300 mb-4">Nuestro equipo te ayudará a encontrar la mejor solución para tu negocio.</p>
+                        <form class="space-y-4">
+                            <div>
+                                <label class="block text-sm mb-2">Nombre completo</label>
+                                <input type="text" class="w-full bg-gray-800 rounded-lg px-4 py-2 border border-gray-700 focus:border-cyan-500 focus:outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-sm mb-2">Correo electrónico</label>
+                                <input type="email" class="w-full bg-gray-800 rounded-lg px-4 py-2 border border-gray-700 focus:border-cyan-500 focus:outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-sm mb-2">Empresa</label>
+                                <input type="text" class="w-full bg-gray-800 rounded-lg px-4 py-2 border border-gray-700 focus:border-cyan-500 focus:outline-none">
+                            </div>
+                            <button type="button" class="w-full bg-gradient-to-r from-cyan-500 to-blue-600 text-white px-6 py-3 rounded-lg font-medium mt-4">Contactar Ventas</button>
+                        </form>
+                    `;
+                    break;
+                    
+                case 'faq':
+                    content = `
+                        <h2 class="text-2xl font-bold mb-6 text-cyan-400">Preguntas Frecuentes</h2>
+                        <div class="space-y-4">
+                            <div>
+                                <h3 class="font-semibold text-cyan-400">¿Cuánto tiempo toma abrir una cuenta?</h3>
+                                <p class="text-gray-300 text-sm">El proceso de apertura de cuenta toma entre 24 y 48 horas hábiles después de completar la verificación.</p>
+                            </div>
+                            <div>
+                                <h3 class="font-semibold text-cyan-400">¿Hay algún costo por apertura?</h3>
+                                <p class="text-gray-300 text-sm">No, la apertura de cuenta es completamente gratuita. Solo pagas comisiones por las transferencias que realices.</p>
+                            </div>
+                            <div>
+                                <h3 class="font-semibold text-cyan-400">¿Puedo tener múltiples cuentas?</h3>
+                                <p class="text-gray-300 text-sm">Sí, puedes tener hasta 3 cuentas vinculadas a tu perfil, cada una con sus propios balances y movimientos.</p>
+                            </div>
+                        </div>
+                    `;
+                    break;
+            }
+            
+            modalContent.innerHTML = content;
+            modal.classList.remove('hidden');
+        }
+
+        function closeModal() {
+            document.getElementById('modal').classList.add('hidden');
+        }
+
+        // Función para scroll suave a secciones
+        function scrollToSection(sectionId) {
+            document.getElementById(sectionId).scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Cerrar modal al hacer clic fuera
+        document.getElementById('modal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeModal();
+            }
+        });
+    </script>
+</body>
+</html>
